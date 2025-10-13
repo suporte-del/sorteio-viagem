@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=1280, initial-scale=0.6, maximum-scale=1.0, user-scalable=no">
   <title>Landing Page</title>
   <style>
   *{ box-sizing: border-box; }
@@ -611,11 +611,48 @@
     left: -70px;
   }
 
+ /* posição padrão (desktop) mais contida */
+.palmeira-direita {
+  position: absolute;
+  top: 360px;
+  right: clamp(-220px, -12vw, -80px);   /* nunca passa demais da borda */
+  width: clamp(340px, 38vw, 640px);     /* escala responsiva, com teto/piso */
+  height: auto;
+  z-index: 9;
+  transform: rotate(10deg);
+  opacity: .95;
+  pointer-events: none; user-select: none;
+}
+
+/* tablet (700–1080px): reduz e aproxima da borda */
+@media (max-width: 1080px) and (min-width: 700px) {
   .palmeira-direita {
-    width: 650px;
-    right: -350px;
-    top: 350px;
+    top: 280px;
+    right: clamp(-120px, -10vw, -40px);
+    width: clamp(280px, 40vw, 420px);
+    opacity: .9;
   }
+}
+
+/* celular (<=700px): não deixa estourar; encosta e diminui */
+@media (max-width: 700px) {
+  .palmeira-direita {
+    top: 220px;
+    right: 0;                          /* nunca passa da margem direita */
+    width: min(60vw, 320px);
+    transform: translateX(10%) rotate(10deg);
+    opacity: .8;
+  }
+}
+
+/* telinhas muito estreitas (ex.: 360px) */
+@media (max-width: 390px) {
+  .palmeira-direita {
+    width: min(55vw, 280px);
+    top: 200px;
+  }
+}
+
 }
 
 /* TABLET — entre 700px e 1080px */
@@ -649,8 +686,28 @@
     opacity: 0.7;
   }
 }
+/* segura qualquer overflow lateral */
+html, body { width:100%; overflow-x:hidden; }
+
+/* evita que elementos absolutos "saiam" pelas laterais */
+.hero,
+.content .highlight-box { overflow:hidden; }
+
+/* respeita a área segura de celulares com notch */
+body {
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+}
 
 
+@media (max-width: 700px) {
+  .content .highlight-box img.palmeira {
+    width: 110px;
+    top: -55px;
+    left: -18px;
+    opacity: .85;
+  }
+}
 
   </style>
 </head>
